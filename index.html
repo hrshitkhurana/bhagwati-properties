@@ -144,18 +144,34 @@ footer {
   padding:22px;
   font-size:14px;
 }
-.whatsapp {
+
+/* Floating WhatsApp and Call buttons */
+.floating-buttons {
   position:fixed;
   right:20px;
   bottom:20px;
+  display:flex;
+  gap:10px;
+  z-index:20;
+  align-items:center;
+}
+.whatsapp {
   background:#25D366;
   color:white;
   padding:14px 20px;
   border-radius:40px;
   font-weight:bold;
   box-shadow:0 4px 15px #0003;
-  z-index:20;
 }
+.call-floating {
+  background:#542080;
+  color:white;
+  padding:14px 20px;
+  border-radius:40px;
+  font-weight:bold;
+  box-shadow:0 4px 15px #0003;
+}
+
 @media(max-width:700px) {
   header { flex-wrap:wrap; gap:12px; }
   nav { width:100%; gap:15px; overflow-x:auto; padding:5px 0; }
@@ -163,6 +179,18 @@ footer {
   .hero { min-height:520px; }
   section { padding:55px 6%; }
   .contact-number { font-size:25px; }
+}
+
+@media(max-width:450px) {
+  .floating-buttons {
+    right:10px;
+    bottom:15px;
+    gap:7px;
+  }
+  .whatsapp, .call-floating {
+    padding:12px 14px;
+    font-size:13px;
+  }
 }
 </style>
 </head>
@@ -347,9 +375,20 @@ footer {
   <p>Buy • Sell • Rent</p>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/919599612215">
-  WhatsApp
-</a>
+<!-- Floating contact buttons -->
+<div class="floating-buttons">
+  <a class="whatsapp"
+     href="https://wa.me/919599612215"
+     target="_blank"
+     rel="noopener noreferrer">
+    WhatsApp
+  </a>
+
+  <a class="call-floating"
+     href="tel:+919599612215">
+    📞 Call Now
+  </a>
+</div>
 
 <script>
 document.getElementById("year").textContent =
